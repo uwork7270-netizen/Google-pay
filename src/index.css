@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    font-variant-numeric: proportional-nums;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes gpay-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gpay-orbit {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.04);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@keyframes gpay-pulse-ring {
+  0% {
+    transform: scale(0.82);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+@keyframes gpay-check-draw {
+  0% {
+    stroke-dashoffset: 60;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes gpay-scan-line {
+  0%, 100% {
+    transform: translateY(10px);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(215px);
+    opacity: 0.9;
+  }
+}
+
+@keyframes gpay-cursor-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes gpay-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+.animate-gpay-orbit {
+  animation: gpay-orbit 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-gpay-spin-slow {
+  animation: gpay-spin-slow 5.5s linear infinite;
+}
+
+.animate-gpay-pulse-ring {
+  animation: gpay-pulse-ring 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-gpay-check {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: gpay-check-draw 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.14s forwards;
+}
+
+.animate-gpay-scan-line {
+  animation: gpay-scan-line 2.4s ease-in-out infinite;
+}
+
+.animate-gpay-cursor {
+  animation: gpay-cursor-blink 1.05s steps(1) infinite;
+}
+
+.animate-gpay-shake {
+  animation: gpay-shake 0.34s ease-in-out;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Google Pay India",
+  "description": "Pixel-accurate interactive Google Pay India mobile web app with QR scanner, UPI PIN payments, balance check, chime audio, and transaction history.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
